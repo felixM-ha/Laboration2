@@ -1,0 +1,78 @@
+{
+  "name": "docgen-vscode",
+  "displayName": "docgen",
+  "description": "Documentation generator",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "docgen.generate",
+        "title": "DocGen: Generate Documentation"
+      }
+    ],
+    "configuration": {
+      "title": "DocGen",
+      "properties": {
+        "docgen.outputFormat": {
+          "type": "string",
+          "default": "md",
+          "enum": ["txt","md","html"],
+          "description": "Standardformat för utdatafilen (txt, md eller html)."
+        },
+        "docgen.language": {
+          "type": "string",
+          "default": "none",
+          "description": "Standard språk för översättning (t.ex. 'en', 'sv', eller 'none')."
+        },
+        "docgen.loggingLevel": {
+          "type": "string",
+          "default": "info",
+          "enum": ["debug", "info", "warning", "error"],
+          "description": "Loggnivå för Python-skriptet."
+        },
+        "docgen.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python-exekverbara som ska användas (om inte python finns i PATH)."
+        },
+        "docgen.defaultFilename": {
+          "type": "string",
+          "default": "Documentation",
+          "description": "Standardnamn för utdatafilen, utan filändelse. Filändelsen läggs till automatiskt baserat på format."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.104.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.42.0",
+    "@typescript-eslint/parser": "^8.42.0",
+    "eslint": "^9.34.0",
+    "typescript": "^5.9.2",
+    "ts-loader": "^9.5.4",
+    "webpack": "^5.101.3",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
